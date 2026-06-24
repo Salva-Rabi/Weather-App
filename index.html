@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyPulse — Live Weather</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div id="bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <!-- Rain Canvas Overlay -->
+  <canvas id="rain-canvas"></canvas>
+
+  <!-- Main App -->
+  <main class="page">
+
+    <!-- Header / Branding -->
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+        </svg>
+        SkyPulse
+      </div>
+      <h1>Live Weather Intelligence</h1>
+    </header>
+
+    <!-- Unit Toggle Row -->
+    <div class="controls-row">
+      <div class="unit-toggle">
+        <button class="unit-btn active" data-unit="metric" id="btn-metric">°C</button>
+        <button class="unit-btn" data-unit="imperial" id="btn-imperial">°F</button>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="city-input" placeholder="Search city, e.g. Karachi…" autocomplete="off" />
+      </div>
+
+      <button class="btn btn-primary" id="search-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <span>Search</span>
+      </button>
+
+      <button class="btn btn-geo" id="geo-btn" title="Use my location">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
+        </svg>
+        <span class="geo-label">Locate me</span>
+      </button>
+    </div>
+
+    <!-- Weather Card Output -->
+    <div id="weather-card">
+      <div class="card">
+        <div class="state">
+          <span class="state-icon">🌍</span>
+          <h3>Discover Your Weather</h3>
+          <p>Enter a city name above or tap "Locate me"<br>to get live weather conditions instantly.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <p class="powered">Powered by OpenWeatherMap &bull; Data refreshed live</p>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
